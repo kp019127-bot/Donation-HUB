@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donate - DONATION HUB</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <a href="index.html" class="logo">DONATION HUB</a>
+</header>
+
+<section class="center-box">
+    <div class="card">
+        <h2>Make a Donation</h2>
+        <form id="donationForm">
+            <label>Currency</label>
+            <select id="currency">
+                <option>INR</option>
+                <option>USD</option>
+                <option>EUR</option>
+            </select>
+
+            <label>Amount</label>
+            <input type="number" id="amount" placeholder="Enter amount">
+
+            <p id="error" style="color:red; display:none; margin-top:5px;">Amount cannot be negative!</p>
+
+            <button type="submit" class="btn large">Donate</button>
+        </form>
+    </div>
+</section>
+
+<script>
+document.getElementById("donationForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const amount = document.getElementById("amount").value;
+    const errorMsg = document.getElementById("error");
+
+    if(amount < 0){
+        errorMsg.style.display = "block";
+        return;  // Stop here, do not redirect
+    }
+
+    errorMsg.style.display = "none";
+    window.location.href = "thankyou.html";
+});
+</script>
+
+</body>
+</html>
